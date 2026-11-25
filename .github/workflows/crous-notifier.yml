@@ -57,6 +57,41 @@ jobs:
           print("Configuration chargée : 27 villes, loyer maximal 450 €.")
           PY
 
+      - name: Tester Telegram (uniquement lancement manuel)
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          token = os.getenv("TELEGRAM_BOT_TOKEN")
+          chat_id = os.getenv("TELEGRAM_CHAT_ID")
+
+          if not token or not chat_id:
+              raise SystemExit("Identifiants Telegram manquants.")
+
+          response = requests.post(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              json={
+                  "chat_id": chat_id,
+                  "text": "✅ CROUS Notifier : test GitHub Actions réussi !"
+              },
+              timeout=20
+          )
+
+          try:
+              result = response.json()
+          except ValueError:
+              raise SystemExit("Réponse Telegram invalide.")
+
+          if not response.ok or not result.get("ok"):
+              raise SystemExit(
+                  f"Erreur Telegram : {result}"
+              )
+
+          print("✅ Message Telegram envoyé avec succès.")
+          PY
+
       - name: Contrôler les logements et notifier Telegram
         run: python -c "from notifier import check_and_notify; check_and_notify()"
 
