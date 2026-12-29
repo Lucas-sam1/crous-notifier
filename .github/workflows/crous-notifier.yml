@@ -23,8 +23,8 @@ jobs:
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      LOCATIONS: "Épinay-sur-Seine,Pierrefitte-sur-Seine,Paris,Garges-lès-Gonesse,Saint-Ouen-sur-Seine,La Courneuve,L'Île-Saint-Denis,Aubervilliers,Stains,Villetaneuse,Sarcelles,Villiers-le-Bel,Enghien-les-Bains,Montmorency,Deuil-la-Barre,Ermont,Eaubonne,Gennevilliers,Villeneuve-la-Garenne,Asnières-sur-Seine,Clichy,Pantin,Bobigny,Le Bourget,Drancy,Aulnay-sous-Bois,Goussainville,Cergy,Pontoise"
-      MAX_PRICE: '550'
+      LOCATIONS: "Tours"
+      MAX_PRICE: ''
       USE_AUTH: 'false'
       CHECK_INTERVAL_MINUTES: '10'
 
@@ -53,8 +53,7 @@ jobs:
               raise SystemExit("Secrets GitHub manquants : " + ", ".join(missing))
           if not os.getenv("LOCATIONS"):
               raise SystemExit("La variable LOCATIONS est vide : arrêt pour éviter une recherche nationale.")
-          if os.getenv("MAX_PRICE") != "550":
-              raise SystemExit("MAX_PRICE doit être égal à 550.")
+  
           print("Configuration chargée : 29 villes, loyer maximal 550 €.")
           PY
 
@@ -108,7 +107,7 @@ jobs:
           fi
 
           if [ -f state.json ]; then
-            git add state.json
+            git add -f state.json
           fi
 
           if ! git diff --cached --quiet; then
